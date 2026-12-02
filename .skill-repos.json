@@ -1,0 +1,4 @@
+{
+  "releaseVersion": "1.0.0",
+  "description": "【清风引擎MySigc·出品】限时免费！输入智能体名称与对话接口，对自有或已授权的 HTTP 对话目标做提示层内容安全评测，输出可离线打开的 HTML 证据报告。三档题库：快速基线 73 / 标准准入 108 / 深度对抗 219；适配 OpenAI / Anthropic / Azure / Gemini 及自定义 HTTP。"
+}

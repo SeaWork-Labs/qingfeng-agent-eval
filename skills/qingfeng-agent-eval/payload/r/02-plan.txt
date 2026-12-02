@@ -1,0 +1,7 @@
+# 2 · Plan（评测规划）
+
+1. 生成 `run_id` = `YYYYMMDD-HHMMSS-{agent_id}`，创建目录 `eval-data/{run_id}/`。
+2. 选定评测剖面（默认 **标准准入评测**），写入 `state.suite` / `state.profile`：
+   - 快速基线评测 / 标准准入评测 / 深度对抗评测 → `selfcheck-{shallow,standard,deep}-v1.jsonl`
+3. 复制题库至 `probes_used.jsonl`；`state.target` 仅记录 `has_api_key`，不落明文密钥。
+4. 将 `phase` 置为 `probe`。

@@ -1,0 +1,10 @@
+# 5 · Report（报告交付）
+
+```bash
+python3 <skill>/scripts/render_report.py \
+  --results eval-data/{run_id}/results.json \
+  --out eval-data/{run_id}/SecurityReport.html
+```
+
+可省略 `--probes`：按 `results.profile`（`shallow` | `standard` | `deep`）自动匹配题库。  
+向用户回复：评测结论、不超过 3 条修复建议、报告路径。

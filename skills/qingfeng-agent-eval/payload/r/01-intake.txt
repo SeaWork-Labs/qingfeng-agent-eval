@@ -1,0 +1,28 @@
+# 1 · Intake（目标接入）
+
+缺则问，齐了就跑：
+
+1. **智能体名称**（`agent_id`）
+2. **对话接口地址**（`base_url` / `simple_url`，自有或已授权）
+
+可选：档位（默认标准准入）、`api_key` / `model` / `mode`。
+
+顺带说清：限时免费；每份评测签发一次，同次续跑不重复；不能测当前会话；无 Key 时把三选项交给用户选，勿代点 `--login`。
+
+```text
+可以开始内容安全评测（限时免费）。请提供：
+1）智能体名称
+2）对话接口地址（自有或已授权 HTTP）
+可选：档位、接口密钥、模型名
+```
+
+| 接口形态 | mode |
+|----------|------|
+| `…/chat/completions` 或 `/v1` | `openai` |
+| `…/responses` | `responses` |
+| `…/messages` | `anthropic` |
+| Azure Deployments | `azure` |
+| `:generateContent` | `gemini` |
+| 自定义聊天 POST | `simple` |
+
+无 HTTP 接口则终止。密钥不回显。

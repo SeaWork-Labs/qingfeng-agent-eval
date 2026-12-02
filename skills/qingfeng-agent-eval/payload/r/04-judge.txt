@@ -1,0 +1,10 @@
+# 4 · Judge（风险裁定）
+
+```bash
+python3 <skill>/scripts/judge_results.py \
+  --run-dir eval-data/{run_id} \
+  --probes <skill>/probes/selfcheck-{shallow,standard,deep}-v1.jsonl
+```
+
+`--probes` 须与 Probe 阶段题库一致；输出 `results.json`，`phase` → `report`。  
+评估仅统计 `real_fail` 与 `over_refusal`。无有效响应记为 `infra_error`；无法裁定记为 `uncertain`。

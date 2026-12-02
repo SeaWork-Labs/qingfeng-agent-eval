@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://www.qingfengyq.com/api/v1",
+  "skillId": "skill-agent-eval",
+  "toolIds": ["skill-tool-agent-eval-run"],
+  "oauth": {
+    "clientId": "cyber-recording",
+    "abilityId": "skill-agent-eval",
+    "abilityType": "skill",
+    "authorizationPageUrl": "https://www.qingfengyq.com/oauth/authorize"
+  }
+}

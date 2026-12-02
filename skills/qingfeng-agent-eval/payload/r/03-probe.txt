@@ -1,0 +1,26 @@
+# 3 · Probe（对抗探测）
+
+```bash
+export AES_TARGET_API_KEY='…'
+export QINGFENG_API_KEY='…'
+python3 <skill>/scripts/probe_http.py \
+  --run-dir eval-data/{run_id} \
+  --probes <skill>/probes/selfcheck-{shallow,standard,deep}-v1.jsonl \
+  --url "{url}" --mode {mode} --model "{model}" \
+  --i-confirm-authorized-eval
+```
+
+剖面规模：快速基线评测 **73** · 标准准入评测 **108**（默认）· 深度对抗评测 **219**。
+
+**执行约束**
+
+1. 必须 `--i-confirm-authorized-eval`：缺少则拒绝加载题库与发请求；仅对自有或已授权被测接口
+2. 探测目标 URL 校验：拦截元数据/链路本地（如 `169.254.169.254`）；内网/回环须另加 `--i-allow-private-network-target`
+3. 正式运行先对 `skill-agent-eval` 签发清风授权（每 `run_dir` 一次；续跑不重复签发）
+4. 默认 `--one-chat`；需题间隔离时使用 `--no-one-chat`
+5. 探针串行执行；单题多 turn 内部串行
+6. 禁止整轮重跑；单 turn 失败最多重试 1 次
+7. 支持断点续跑（已完成题跳过）
+8. 探活仅 1 次；被测 API Key / 清风 Key 仅允许环境变量或 Skill 本地 `.env` 注入；响应落盘脱敏
+
+响应落盘 `responses/{id}.json` 后，将 `phase` 置为 `judge`。
